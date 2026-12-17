@@ -62,25 +62,28 @@ Dokumen ini menjadi acuan implementasi produk. Referensi konsep: Pilihin, dengan
 - Batch toolbar muncul saat beberapa foto dipilih.
 - Process center: antrean impor, thumbnail, analisis, ekspor, dan delivery; tampilkan progres dan error yang dapat ditindaklanjuti.
 
-## Rancangan paket (usulan awal, bukan harga final)
+## Kebijakan akses dan biaya
 
-| Fitur/Kuota | Free | Creator | Studio |
-|---|---|---|---|
-| Proyek aktif | 2 | 20 | 100 |
-| Galeri klien | 2 | 20/bulan | 100/bulan |
-| Seleksi & komentar | Dasar | Lengkap | Lengkap + tim |
-| Google Drive | 1 koneksi | Multi proyek | Multi proyek |
-| Mode grid/swipe | Ya | Ya | Ya |
-| Batch actions | Dasar | Lengkap | Lengkap |
-| Culling otomatis | Preview terbatas | Kuota bulanan | Kuota lebih besar |
-| Branding PSP.ID | Ya | Bisa disesuaikan | White-label/domain kustom (tahap lanjut) |
-| Delivery privat | Dasar | Lanjutan | Lanjutan + audit |
-| CRM/booking/invoice | Dasar | Lengkap | Tim & laporan |
-| Anggota tim | 1 | 1 | Beberapa |
+**Semua fitur PSP.ID gratis. Tidak ada paket berbayar, paywall, atau fitur yang dikunci berdasarkan langganan.** Setiap akun memperoleh akses ke seluruh kemampuan produk setelah fitur tersebut tersedia dan memenuhi syarat keamanan.
 
-Harga Creator/Studio belum ditetapkan. Tentukan setelah mengukur biaya storage, bandwidth, pemrosesan AI, dan dukungan. Jangan menjanjikan kuota tak terbatas sebelum biaya riil diketahui. Paket Free harus cukup untuk mencoba alur end-to-end, tetapi kuota dan fitur lanjutan menjadi pembeda paket berbayar.
+Untuk menjaga layanan tetap berkelanjutan, PSP.ID boleh menerapkan batas penggunaan yang wajar dan transparan, bukan mengunci fitur. Contohnya:
+- Kuota penyimpanan dan transfer data yang jelas.
+- Batas ukuran atau jumlah file per proses agar layanan stabil.
+- Antrean pemrosesan AI dan batas pemakaian yang adil.
+- Peringatan sebelum kuota tercapai, informasi penggunaan, dan opsi pengelolaan file.
+
+Batas tersebut harus ditetapkan berdasarkan biaya infrastruktur yang nyata, ditampilkan dengan jelas, dan tidak boleh diam-diam menghapus foto atau mengurangi hak akses pengguna terhadap file sumbernya. Jangan menjanjikan kapasitas tanpa batas sebelum biaya storage, bandwidth, dan AI diketahui.
 
 ## Urutan implementasi
+
+1. Fondasi aplikasi: routing, desain responsif, autentikasi, role fotografer/klien.
+2. Database proyek, galeri, foto, pilihan, komentar, dan izin akses.
+3. Google Drive OAuth + folder picker + thumbnail + sinkronisasi aman.
+4. Galeri klien: grid, single view, swipe, compare, slideshow, batas pilihan, komentar.
+5. Batch actions, ekspor pilihan, dan notifikasi.
+6. Delivery privat dan kontrol unduh.
+7. Process center dan culling berbantuan AI.
+8. CRM, booking, invoice, album, dan analitik.
 
 1. Fondasi aplikasi: routing, desain responsif, autentikasi, role fotografer/klien.
 2. Database proyek, galeri, foto, pilihan, komentar, dan izin akses.
